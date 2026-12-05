@@ -65,3 +65,35 @@ def menu_integritas():
             print("baseline disimpan ke", nama_baseline)
     except FileNotFoundError:
         print("berkas", nama, "tidak ditemukan.")
+
+
+def main():
+    ports = muat("ports.txt")
+
+    while True:
+        print("\n===== TOOLKIT RKS =====")
+        print("1. Cek port")
+        print("2. Hash teks")
+        print("3. Cek integritas berkas")
+        print("0. Keluar")
+
+        pilih = input("Pilih [1/2/3/0]: ").strip()
+
+        if pilih == "1":
+            menu_cek_port(ports)
+
+        elif pilih == "2":
+            menu_hash()
+
+        elif pilih == "3":
+            menu_integritas()
+
+        elif pilih == "0":
+            print("sampai jumpa")
+            break
+
+        else:
+            print("pilihan", pilih, "tidak dikenal.")
+
+if __name__ == "__main__":
+    main()
